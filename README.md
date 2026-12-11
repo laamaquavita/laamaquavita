@@ -64,7 +64,7 @@ npm run preview      # Preview production build locally
 
 1. Push this repository to GitHub with `main` as your default branch.
 2. In GitHub: go to **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**.
-3. The included workflow (`.github/workflows/deploy.yml`) automatically runs `npm ci`, reads the repository `base_path` from `actions/configure-pages`, runs `npm run build`, and deploys `./dist`.
+3. The included workflow (`.github/workflows/deploy.yml`) automatically installs dependencies (`npm install --no-audit --no-fund --legacy-peer-deps`), reads the repository `base_path` from `actions/configure-pages`, runs `npm run build`, and deploys `./dist`.
 4. **Using a custom domain**: Add your custom domain in **Settings → Pages → Custom domain**, enable **Enforce HTTPS**, and update `siteUrl` in `src/config/site.config.ts` to match your domain.
 
 ---
