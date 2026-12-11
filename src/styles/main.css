@@ -1,0 +1,161 @@
+@import "@fontsource/cormorant-garamond/400.css";
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/600.css";
+@import "@fontsource/cormorant-garamond/700.css";
+@import "@fontsource/manrope/400.css";
+@import "@fontsource/manrope/500.css";
+@import "@fontsource/manrope/600.css";
+@import "@fontsource/manrope/700.css";
+@import "tailwindcss";
+
+@theme {
+  --color-deep-teal: #07566B;
+  --color-deep-teal-hover: #054455;
+  --color-dark-navy: #12364A;
+  --color-aqua-blue: #58C5D5;
+  --color-pale-aqua: #E8F7F8;
+  --color-pure-white: #FFFFFF;
+  --color-soft-offwhite: #F7FAFA;
+  --color-light-border: #DCE9EB;
+  --color-muted-text: #647780;
+  --color-primary-text: #183747;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color: #183747;
+    background-color: #ffffff;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #ffffff;
+    color: #183747;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-serif {
+    font-family: var(--font-serif);
+    color: #12364A;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #07566B;
+    outline-offset: 2px;
+  }
+}
+
+/* Soft architectural card elevation matching pure minimal water aesthetic */
+.aqua-card {
+  background-color: #ffffff;
+  border: 1px solid #DCE9EB;
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px -12px rgba(18, 54, 74, 0.08);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aqua-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 36px -14px rgba(7, 86, 107, 0.14);
+  border-color: #58C5D5;
+}
+
+/* Subtle hero radial atmosphere */
+.hero-surface {
+  background: radial-gradient(circle at 80% 35%, rgba(88, 197, 213, 0.18) 0%, rgba(232, 247, 248, 0.65) 42%, #F7FAFA 100%);
+}
+
+.aqua-band {
+  background: linear-gradient(180deg, #F7FAFA 0%, #E8F7F8 50%, #F7FAFA 100%);
+}
+
+/* Header nav underline */
+.nav-link {
+  position: relative;
+  transition: color 180ms ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1.5px;
+  background-color: #07566B;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* Dropdown panel transition */
+.dropdown-menu {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 160ms ease, transform 160ms cubic-bezier(0.16, 1, 0.3, 1), visibility 160ms;
+}
+
+.dropdown-group[data-open="true"] .dropdown-menu,
+.dropdown-group:hover .dropdown-menu,
+.dropdown-group:focus-within .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Progressive scroll reveal — content is always visible (zero-latency) with subtle upward settle */
+@keyframes gentleRise {
+  from {
+    opacity: 0.85;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.js-ready [data-reveal].is-visible {
+  animation: gentleRise 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* FAQ accordion smoothness without layout thrash */
+.faq-panel[hidden] {
+  display: none;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .aqua-card,
+  .nav-link,
+  .nav-link::after,
+  .dropdown-menu,
+  .js-ready [data-reveal].is-visible {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

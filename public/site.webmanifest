@@ -1,0 +1,21 @@
+{
+  "name": "LAAM AQUA VITA — Pure Water. Better Life.",
+  "short_name": "LAAM AQUA VITA",
+  "description": "Water purifiers, water filtration systems, RO plants, water treatment plants and maintenance services in Pallimukku, Kollam, Kerala.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#07566B",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "./assets/images/laam-aqua-vita-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

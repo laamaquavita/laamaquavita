@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="LAAM AQUA VITA">
+  <rect width="64" height="64" rx="16" fill="#07566B"/>
+  <path d="M32 10C32 10 17 27.6 17 38.5C17 47.06 23.72 54 32 54C40.28 54 47 47.06 47 38.5C47 27.6 32 10 32 10Z" fill="#58C5D5"/>
+  <path d="M32 16C32 16 23 28.8 23 37.5C23 42.75 27.03 47 32 47C36.97 47 41 42.75 41 37.5C41 28.8 32 16 32 16Z" fill="#E8F7F8" fill-opacity="0.9"/>
+  <path d="M27.5 38.5C27.5 41.2 29.4 43.2 32 43.5" stroke="#07566B" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
